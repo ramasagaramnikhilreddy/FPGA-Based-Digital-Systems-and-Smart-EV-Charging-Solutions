@@ -1,0 +1,102 @@
+#===========================================================
+# FPGA-Based Digital Systems and Smart EV Charging Solutions
+# Intel Quartus Prime Pin Assignment File
+#
+# Target Device:
+# Intel Cyclone IV EP4CE22F17C6
+#===========================================================
+
+#-----------------------------------------------------------
+# Device Assignment
+#-----------------------------------------------------------
+
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE22F17C6
+
+#-----------------------------------------------------------
+# Top-Level Entity
+#-----------------------------------------------------------
+
+set_global_assignment -name TOP_LEVEL_ENTITY smart_ev_charging_controller
+
+#-----------------------------------------------------------
+# Clock
+#-----------------------------------------------------------
+
+set_location_assignment PIN_E1 -to clk
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
+
+#-----------------------------------------------------------
+# Reset
+#-----------------------------------------------------------
+
+set_location_assignment PIN_M1 -to reset
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to reset
+
+#-----------------------------------------------------------
+# Inputs
+#-----------------------------------------------------------
+
+set_location_assignment PIN_A3 -to vehicle_detect
+set_location_assignment PIN_B3 -to authentication_ok
+set_location_assignment PIN_C3 -to battery_full
+set_location_assignment PIN_D3 -to emergency_stop
+
+set_location_assignment PIN_E3 -to solar_available
+set_location_assignment PIN_F3 -to grid_available
+
+#-----------------------------------------------------------
+# Outputs
+#-----------------------------------------------------------
+
+set_location_assignment PIN_G3 -to charger_enable
+set_location_assignment PIN_H3 -to solar_enable
+set_location_assignment PIN_J3 -to grid_enable
+
+set_location_assignment PIN_K3 -to charging_complete
+set_location_assignment PIN_L3 -to fault
+
+#-----------------------------------------------------------
+# State Output
+#-----------------------------------------------------------
+
+set_location_assignment PIN_A5 -to state_out[0]
+set_location_assignment PIN_B5 -to state_out[1]
+set_location_assignment PIN_C5 -to state_out[2]
+
+#-----------------------------------------------------------
+# I/O Standards
+#-----------------------------------------------------------
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to vehicle_detect
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to authentication_ok
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to battery_full
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to emergency_stop
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to solar_available
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to grid_available
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to charger_enable
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to solar_enable
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to grid_enable
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to charging_complete
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to fault
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to state_out[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to state_out[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to state_out[2]
+
+#-----------------------------------------------------------
+# Timing Requirements
+#-----------------------------------------------------------
+
+create_clock -name sys_clk -period 20.000 [get_ports clk]
+
+set_global_assignment -name OPTIMIZATION_MODE "BALANCED"
+
+set_global_assignment -name ROUTER_TIMING_OPTIMIZATION_LEVEL MAXIMUM
+
+set_global_assignment -name FITTER_EFFORT "STANDARD FIT"
+
+#-----------------------------------------------------------
+# End of File
+#-----------------------------------------------------------
